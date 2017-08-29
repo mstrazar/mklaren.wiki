@@ -179,11 +179,28 @@ Post-processing can be run with R, using the following command. The LaTeX table 
 
 ### Empirical timing results
 
-python snr_timing.py results/
+The timing experiments in Section 4.7 are provided in directory `examples/timings/`. Each method is run with a defined time budget (default: 3600 seconds). The only argument to the script is the output directory.
 
+    python snr_timing.py results/
 
+The results are a CSV table with timings and a log-log plot of number of data points versus time (in minutes). 
 
-Rscript snr_timing_num_kernels.R -i results/results_p.csv -o output/
+    kernel,d,n,p,method,lambda,rank,limit,time
+    exponential_kernel,100,100,1,Mklaren,0.1,5,3600,0.04256701469421387
+    exponential_kernel,100,100,1,CSI,0.1,5,3600,0.2983720302581787
+    exponential_kernel,100,100,1,alignfc,0.1,5,3600,0.19169187545776367
+    exponential_kernel,100,100,1,FITC,0.1,5,3600,0.4798319339752197
+    exponential_kernel,100,100,1,align,0.1,5,3600,0.0868840217590332
+    exponential_kernel,100,100,1,Nystrom,0.1,5,3600,0.023808956146240234
+    ...
+
+The table of measurements can be post-processed to create LaTeX tables with varying number of data points ...
+
+    Rscript snr_timing_num_data.R -i results/results_n.csv -o output/ 
+
+... or kernels:
+
+    Rscript snr_timing_num_kernels.R -i results/results_p.csv -o output/
 
 
 ## References

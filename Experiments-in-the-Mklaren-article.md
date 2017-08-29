@@ -24,7 +24,7 @@ the kernel function (`exponential`, `matern` or `periodic`).
 
     python energy.py T1 exponential results/
 
-The output is a CSV table with mean-squared errors (MSE) for different settings of rank, regularization parameter (`lambda`) and low-rank kernel approximation method. 
+The output is a CSV table with mean-squared errors (MSE) for different settings of rank, regularization parameter (`lambda`) and low-rank kernel approximation method. The plots of individual models fits (see the Mklaren article) are stored in directory with details, `results/_T1/`. 
 
     experiment,signal,tsi,method,mse_val,mse_f,mse_y,rank,lbd,n,time
     exponential,T1,1,Mklaren,2.5414408270725439,0,2.5288657962200753,7,0,gamma,0.7249140739440918
@@ -52,7 +52,7 @@ The provided arguments are the dataset and the output directory. The following e
 
     python rnacontext_regr.py Fusip_data_bruijn_A.txt.gz results/
 
-The output is a CSV table with mean-squared errors (MSE) for different settings of regularization parameter (`lambda`) and low-rank kernel approximation method. 
+The output is a CSV table with mean-squared errors (MSE) for different settings of regularization parameter (`lambda`) and low-rank kernel approximation method. The plots of individual models fits (see the Mklaren article) are stored in directory with details, `results/_Fusip_data_bruijn_A.txt.gz/`. 
 
     "dataset","n","L","kernels","method","rank","iteration","lambda","pivots","time","evar_tr","evar_va","evar","mse"
     "Fusip_data_bruijn_A.txt.gz",31300,38,"1spectrum","Mklaren",10,0,0,"3,2,2,3,4,3,3,4,

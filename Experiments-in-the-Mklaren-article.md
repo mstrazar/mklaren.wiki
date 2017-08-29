@@ -5,13 +5,15 @@ _M. Stražar and T. Curk, “Learning the kernel matrix via predictive low-rank 
 
 ### Comparison of low-rank approximations
 
-The results in Table 1 and Table 2 were perfomred on standard regression datasets. Run the script with an argument for the selected dataset (```diabetes```, ```abalone```, ```comp```, ```bank```, ```pumadyn```, ```kin```).
-
-    python delve_regression.py diabetes results/
+The results in Section 4.5 were performed on 28 public regression datasets. Run the script with an argument for the selected dataset (```abalone```, ```diabetes```, ```dee```, ...).
 
 The complete list of datasets can be printed with 
 
     python delve_regression.py --help
+
+Processing of individual datasets is run via a `python` command.
+
+    python delve_regression.py diabetes results/
 
 You should see an output measuring RMSE with 5-fold cross-validation similar to this:
 
@@ -29,6 +31,7 @@ Experiments on multiple datasets can be run in parallel subject to computational
 should be merge manually. The results on all datasets are provided in `results_all.csv.gz`. Post-processing is run with R, using the following command. The LaTeX table and CD plots will be stored in the `output` directory.
 
     Rscript delve_regression.R -i results/results_all.csv.gz -o output/
+
 
 ### Sentiment analysis (text mining regression)
 

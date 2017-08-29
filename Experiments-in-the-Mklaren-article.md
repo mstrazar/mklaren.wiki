@@ -12,6 +12,21 @@ The following R packages are required to run post-processing scripts.
     require(scmamp)
     ...
 
+### Modelling one-dimensional time series
+
+    python energy.py T1 exponential results/
+
+
+    experiment,signal,tsi,method,mse_val,mse_f,mse_y,rank,lbd,n,time
+    exponential,T1,1,Mklaren,2.5414408270725439,0,2.5288657962200753,7,0,gamma,0.7249140739440918
+    exponential,T1,1,CSI,7.0461304096079864,0,7.0481581403275486,7,0,gamma,0.6393160820007324
+    exponential,T1,1,FITC,3.0336717178747628,0,2.8426871886974627,7,0,gamma,2.1077229976654053
+    exponential,T1,1,Nystrom,7.4841673517155751,0,8.98348994241538,7,0,gamma,0.035633087158203125
+    exponential,T1,1,ICD,5.8362577066968795,0,5.8127595987817173,7,0,gamma,0.2601490020751953
+    exponential,T1,1,RFF,1.5297946078373701,0,2.5954923442916717,7,0,gamma,0.0035300254821777344
+    exponential,T1,2,Mklaren,1.8064605007758654,0,1.7928155313349954,7,0,gamma,0.7856190204620361
+    ...
+
 
 ### Comparison of low-rank approximations
 

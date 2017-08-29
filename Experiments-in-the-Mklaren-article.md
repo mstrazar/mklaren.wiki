@@ -23,21 +23,23 @@ You should see an output measuring RMSE with 5-fold cross-validation similar to 
     ...
 
 
+
+### Sentiment analysis (text mining regression)
+
 The results in Figure 1 were obtained on the Blitzer sentiment analysis dataset. Run the script with an argument for the selected dataset (```books```, ```dvd```, ```electronics```, ```kitchen```).
 
-    python blitzer.py books
+    python blitzer.py books results/
 
-You should see an output measuring RMSE with 5-fold cross-validation similar to this
+The results of 5-fold cross-validation will be stored in the `results/books.csv` in the following format:
   
-    Method  effective rank  iteration       lambda  RMSE
-    alignf  10      0       100.0   1.52161662723
-    alignfc 10      0       100.0   1.52266542262
-    uniform 10      0       100.0   1.52204695966
-    align   20      0       10.0    1.51109393289
-    Mklaren 20      0       0.1     1.43127095147
-    alignf  20      0       100.0   1.50607955326
-    alignfc 20      0       0.001   1.52336810004
-    uniform 20      0       1000.0  1.51346904999
-    align   40      0       1.0     1.4684637888
-    Mklaren 40      0       0.1     1.3955945479
+    dataset,method,rank,iteration,lambda,RMSE
+    books,align,10,0,10,1.52067410172242
+    books,alignf,10,0,10,1.5095653902594
+    books,alignfc,10,0,1,1.49854135499744
+    books,uniform,10,0,100,1.56790021241444
+    books,Mklaren,10,3,0.01,1.46381835248403
     ...
+
+Posprocessing can be run with R, using the following command. The LaTeX table and boxplots will be stored in the `output` directory.
+
+    Rscript blitzer_sentiment.R -i results/books.csv -o output/

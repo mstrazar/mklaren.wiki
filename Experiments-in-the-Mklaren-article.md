@@ -66,7 +66,7 @@ The output is a CSV table with mean-squared errors (MSE) for different settings 
 
 Experiments on multiple datasets can be run in parallel subject to computational resources. The resulting CSV tables should be merged manually. The results on all datasets are readily provided in e.g. `results/merged.csv`. Post-processing is run with R, using the following command. The LaTeX tables and CD plots and can be stored in the `output` directory.
 
-    Rscript rnacontext_regr.R -i results/merged.csv -o output/
+    Rscript rnacontext_regr.R -i results/merged.csv.gz -o output/
 
 
 ### Comparison of low-rank approximations

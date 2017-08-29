@@ -3,6 +3,9 @@ To reproduce experiments in the Mklaren article the appropriate scripts are prov
 _M. Stražar and T. Curk, “Learning the kernel matrix via predictive low-rank approximations,” arXiv Prepr. arXiv1601.04366, 2016._
 
 ### Requirements
+To run experiments, the `mklaren` module has to be installed and in scope of the active Python 2 environment.
+Requirements stated in the `requirements.txt` file shall be installed.
+
 The following R packages are required to run post-processing scripts.
 
     require(xtable)

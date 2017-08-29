@@ -2,10 +2,17 @@ To reproduce experiments in the Mklaren article the appropriate scripts are prov
 
 _M. Stražar and T. Curk, “Learning the kernel matrix via predictive low-rank approximations,” arXiv Prepr. arXiv1601.04366, 2016._
 
+### Requirements
+The following R packages are required to run post-processing scripts.
+
+    require(xtable)
+    require(scmamp)
+    ...
+
 
 ### Comparison of low-rank approximations
 
-The results in Section 4.5 were performed on 28 public regression datasets. Run the script with an argument for the selected dataset (```abalone```, ```diabetes```, ```dee```, ...).
+The results in Section 4.5 were performed on 28 public regression datasets and can be found in `examples/low_rank/`. Run the script with an argument for the selected dataset (```abalone```, ```diabetes```, ```dee```, ...).
 
 The complete list of datasets can be printed with 
 
@@ -28,14 +35,14 @@ You should see an output measuring RMSE with 5-fold cross-validation similar to 
     ...
 
 Experiments on multiple datasets can be run in parallel subject to computational resources. The resulting CSV tables
-should be merge manually. The results on all datasets are provided in `results_all.csv.gz`. Post-processing is run with R, using the following command. The LaTeX table and CD plots will be stored in the `output` directory.
+should be merged manually. The results on all datasets are provided in `results_all.csv.gz`. Post-processing is run with R, using the following command. The LaTeX table and CD plots will be stored in the `output` directory.
 
     Rscript low_rank.R -i results/results_all.csv.gz -o output/
 
 
 ### Sentiment analysis (text mining regression)
 
-The results in Section 4.6 were obtained on the Blitzer sentiment analysis (text mining regression) dataset. Run the script with an argument for the selected dataset (```books```, ```dvd```, ```electronics```, ```kitchen```).
+The results in Section 4.6 were obtained on the Blitzer sentiment analysis (text mining regression) dataset and are found in `examples/blitzer_sentiment/`. Run the script with an argument for the selected dataset (```books```, ```dvd```, ```electronics```, ```kitchen```).
 
     python blitzer.py books results/
 

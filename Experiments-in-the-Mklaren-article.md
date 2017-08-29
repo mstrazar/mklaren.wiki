@@ -25,9 +25,10 @@ You should see an output measuring RMSE with 5-fold cross-validation similar to 
     diabetes,43,uniform,2,2,2,0,10,0.015625,8,10,0.638457995401413,0.51...
     ...
 
-Post-processing can be run with R, using the following command. The LaTeX table and boxplots will be stored in the `output` directory.
+Experiments on multiple datasets can be run in parallel subject to computational resources. The resulting CSV tables
+should be merge manually. The results on all datasets are provided in `results_all.csv.gz`. Post-processing is run with R, using the following command. The LaTeX table and CD plots will be stored in the `output` directory.
 
-    Rscript delve_regression.R -i results/diabetes.csv -o output/
+    Rscript delve_regression.R -i results/results_all.csv.gz -o output/
 
 ### Sentiment analysis (text mining regression)
 

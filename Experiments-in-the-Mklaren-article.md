@@ -42,7 +42,7 @@ Experiments on multiple datasets and kernels can be run in parallel subject to c
 
 ### String regression
 
-The results in Section 4.4. 
+The results in Section 4.4 are based on experiments using the Spectrum kernels (Sonnenburg, 2006).
 
 #### Synthetic data
 
@@ -60,7 +60,7 @@ The CD plots are generated with the following R command:
 
 #### RNA context RBP binding affinity prediction
 
-To evaluate prediction of RNA-binding protein (RBP) binding affinity towards RNA sequences, we designed an experiment with string kernels. To see available options, run
+To evaluate prediction of RNA-binding protein (RBP) binding affinity towards RNA sequences (Kazan 2010), we designed an experiment with string kernels. To see available options, run
 
     python rnacontext_regr.py --help
 
@@ -134,3 +134,7 @@ The results of 5-fold cross-validation for a different setting of `rank` and `la
 Post-processing can be run with R, using the following command. The LaTeX table and boxplots will be stored in the `output` directory.
 
     Rscript blitzer_sentiment.R -i results/books.csv -o output/
+
+## References
+Sonnenburg 2006.
+Kazan 2010.

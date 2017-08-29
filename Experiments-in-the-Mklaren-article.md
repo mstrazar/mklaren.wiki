@@ -13,8 +13,12 @@ The following R packages are required to run post-processing scripts.
     ...
 
 ### Modelling one-dimensional time series
+The results in Section 4.3 were performed on time series datasets on home appliances energy prediction. The scripts can be found in `examples/energy/`. The script is passed with an argument for the selected dataset (T1-T9) and 
+the kernel function (`exponential`, `matern` or `periodic`).
 
     python energy.py T1 exponential results/
+
+The output is a CSV table with mean-squared errors (MSE) for different settings of rank, regularization parameter (`lambda`) and low-rank kernel approximation method. 
 
     experiment,signal,tsi,method,mse_val,mse_f,mse_y,rank,lbd,n,time
     exponential,T1,1,Mklaren,2.5414408270725439,0,2.5288657962200753,7,0,gamma,0.7249140739440918
@@ -25,6 +29,8 @@ The following R packages are required to run post-processing scripts.
     exponential,T1,1,RFF,1.5297946078373701,0,2.5954923442916717,7,0,gamma,0.0035300254821777344
     exponential,T1,2,Mklaren,1.8064605007758654,0,1.7928155313349954,7,0,gamma,0.7856190204620361
     ...
+
+Experiments on multiple datasets and kernels can be run in parallel subject to computational resources. The resulting CSV tables should be merged manually. The results on all datasets are readily provided in e.g. `results/exponential_merged.csv`. Post-processing is run with R, using the following command. The LaTeX tables, CD plots and boxplots will be stored in the `output` directory.
 
     Rscript energy.R -i results/exponential_merged.csv -o output/exponential/
 

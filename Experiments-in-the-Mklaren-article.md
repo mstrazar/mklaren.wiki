@@ -43,6 +43,10 @@ Section 4.2
 
     Rscript inducing_points.R -i results/results.csv -a results/_inducing_points/ -o output/
 
+Generate samples paths.
+
+    python sample_paths.py output/
+
 
 ### Modelling one-dimensional time series
 The results in Section 4.3 were performed on time series datasets on home appliances energy prediction. The scripts can be found in `examples/energy/`. The script is passed with an argument for the selected dataset (T1-T9) and 

@@ -16,7 +16,6 @@ The following R packages are required to run post-processing scripts.
 
     python energy.py T1 exponential results/
 
-
     experiment,signal,tsi,method,mse_val,mse_f,mse_y,rank,lbd,n,time
     exponential,T1,1,Mklaren,2.5414408270725439,0,2.5288657962200753,7,0,gamma,0.7249140739440918
     exponential,T1,1,CSI,7.0461304096079864,0,7.0481581403275486,7,0,gamma,0.6393160820007324
@@ -27,6 +26,7 @@ The following R packages are required to run post-processing scripts.
     exponential,T1,2,Mklaren,1.8064605007758654,0,1.7928155313349954,7,0,gamma,0.7856190204620361
     ...
 
+    Rscript energy.R -i results/exponential_merged.csv -o output/exponential/
 
 ### Comparison of low-rank approximations
 

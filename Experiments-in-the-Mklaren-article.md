@@ -9,11 +9,11 @@ The results in Section 4.5 were performed on 28 public regression datasets. Run 
 
 The complete list of datasets can be printed with 
 
-    python delve_regression.py --help
+    python low_rank.py --help
 
 Processing of individual datasets is run via a `python` command.
 
-    python delve_regression.py diabetes results/
+    python low_rank.py diabetes results/
 
 You should see an output measuring RMSE with 5-fold cross-validation similar to this:
 
@@ -30,7 +30,7 @@ You should see an output measuring RMSE with 5-fold cross-validation similar to 
 Experiments on multiple datasets can be run in parallel subject to computational resources. The resulting CSV tables
 should be merge manually. The results on all datasets are provided in `results_all.csv.gz`. Post-processing is run with R, using the following command. The LaTeX table and CD plots will be stored in the `output` directory.
 
-    Rscript delve_regression.R -i results/results_all.csv.gz -o output/
+    Rscript low_rank.R -i results/results_all.csv.gz -o output/
 
 
 ### Sentiment analysis (text mining regression)

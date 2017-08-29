@@ -18,6 +18,31 @@ The following R packages are required to run post-processing scripts.
     require(scmamp)
     ...
 
+
+### Robust selection of inducing points
+
+Section 4.2
+   python inducing_points.py results/
+  
+   method,noise.model,sampling.model,n,rank,lbd,gamma,total.variation,kl.divergence
+   Mklaren,fixed,uniform,100,3,0,0.1,0.72249999999999992,0.38308688352590076
+   CSI,fixed,uniform,100,3,0,0.1,0.93076923076923079,0.86943354899479963
+   ICD,fixed,uniform,100,3,0,0.1,1.7102272727272727,2.4059658309881908
+   Nystrom,fixed,uniform,100,3,0,0.1,1.0803571428571428,1.4447494017033014
+   FITC,fixed,uniform,100,3,0,0.1,0.66666666666666685,0.45037229614968943
+   Mklaren,fixed,biased,100,3,0,0.1,0.99711538461538463,1.8403867100011482
+   CSI,fixed,biased,100,3,0,0.1,1.2500000000000002,1.2944718258431482
+   ICD,fixed,biased,100,3,0,0.1,1.7215909090909092,2.848862552574249
+
+   actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-0.100.txt
+   actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-0.300.txt
+   actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-1.000.txt
+   actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-3.000.txt
+   ...
+
+   Rscript inducing_points.R -i results/results.csv -a results/_inducing_points/ -o output/
+
+
 ### Modelling one-dimensional time series
 The results in Section 4.3 were performed on time series datasets on home appliances energy prediction. The scripts can be found in `examples/energy/`. The script is passed with an argument for the selected dataset (T1-T9) and 
 the kernel function (`exponential`, `matern` or `periodic`).

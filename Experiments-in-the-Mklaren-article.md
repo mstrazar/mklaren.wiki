@@ -46,8 +46,16 @@ The results in Section 4.4.
 
 #### Synthetic data
 
+Experiments with string kernels are first performed on synthetic data, where functions are sampled from a degenerate Gaussian Process with a covariance structure based on string kernels. 
+
      python string_regr.py results/
 
+The results are a CSV table, with mean-squared error (MSE) for different methods and regularization parameters `lambda`. 
+he plots of individual models fits (see the Mklaren article) are stored in directory with details, `results/_details/`.
+
+The CD plots are generated with the following R command:
+
+     Rscript string_regr.R -i results/results_all.csv -o output/
 
 
 #### RNA context RBP binding affinity prediction

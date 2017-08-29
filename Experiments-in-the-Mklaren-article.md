@@ -177,6 +177,15 @@ Post-processing can be run with R, using the following command. The LaTeX table 
 
     Rscript blitzer_sentiment.R -i results/books.csv -o output/
 
+### Empirical timing results
+
+python snr_timing.py results/
+
+
+
+Rscript snr_timing_num_kernels.R -i results/results_p.csv -o output/
+
+
 ## References
 Sonnenburg 2006.
 Kazan 2010.

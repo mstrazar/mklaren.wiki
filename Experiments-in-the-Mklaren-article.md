@@ -6,6 +6,12 @@ _M. Stražar and T. Curk, “Learning the kernel matrix via predictive low-rank 
 To run experiments, the `mklaren` module has to be installed and in scope of the active Python 2 environment.
 Requirements stated in the `requirements.txt` file shall be installed.
 
+Each experiment can be run from its corresponding directory as a working directory. Additional scripts ( contained in `datasets` and `examples` modules), not part of the core `mklaren` module shall be included into the Python environment.
+
+    cd mklaren/examples/snr/    # Go to experiment directory
+    export PYTHONPATH=../..     # (Unix)  
+    PYTHONPATH=../..            # (Windows)  
+
 The following R packages are required to run post-processing scripts.
 
     require(xtable)
@@ -16,7 +22,6 @@ The following R packages are required to run post-processing scripts.
 The results in Section 4.3 were performed on time series datasets on home appliances energy prediction. The scripts can be found in `examples/energy/`. The script is passed with an argument for the selected dataset (T1-T9) and 
 the kernel function (`exponential`, `matern` or `periodic`).
 
-    export PYTHONPATH=../.. # Include the root mklaren project directory to the Python environment (Unix) 
     python energy.py T1 exponential results/
 
 The output is a CSV table with mean-squared errors (MSE) for different settings of rank, regularization parameter (`lambda`) and low-rank kernel approximation method. 

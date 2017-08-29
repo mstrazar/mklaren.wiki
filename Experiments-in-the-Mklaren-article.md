@@ -21,9 +21,14 @@ The following R packages are required to run post-processing scripts.
 
 ### Robust selection of inducing points
 
-Section 4.2
+Reproduces experiments from Section 4.2 found in directory `examples/inducing_points/`. The main point of this comparison is to evaluate the distributions used to select the inducing points by low-rank kernel matrix approximations.
+
+The script is run with the output directort as a sole parameter:
+
     python inducing_points.py results/
   
+The resulting CSV table stores the KL-divergence between the sampled inducing points and the true distribution (which is known, as this is synthetic data).
+
     method,noise.model,sampling.model,n,rank,lbd,gamma,total.variation,kl.divergence
     Mklaren,fixed,uniform,100,3,0,0.1,0.72249999999999992,0.38308688352590076
     CSI,fixed,uniform,100,3,0,0.1,0.93076923076923079,0.86943354899479963
@@ -35,15 +40,20 @@ Section 4.2
     ICD,fixed,biased,100,3,0,0.1,1.7215909090909092,2.848862552574249
     ...
 
+The true and the sampled inducing points are stored as text files.
+
     actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-0.100.txt
     actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-0.300.txt
     actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-1.000.txt
     actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-3.000.txt
     ...
 
+Call the R script to make a further comparison of inducing point location distributions (via Kolmogorov-Smirnoff test)
+and store LaTeX tables.
+
     Rscript inducing_points.R -i results/results.csv -a results/_inducing_points/ -o output/
 
-Generate samples paths.
+Furthermore, sample paths can be drawn for sample degenerate Gaussian Processes. This way, we compare the distribution and the order of first three inducing points selected by Mklaren and CSI. 
 
     python sample_paths.py output/
 

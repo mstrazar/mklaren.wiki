@@ -204,5 +204,7 @@ The table of measurements can be post-processed to create LaTeX tables with vary
 
 
 ## References
+
 _S. Sonnenburg, G. Rätsch, B. Schölkopf, in International Conference on Machine learning (ICML) (2005), pp. 848–855._
+
 _H. Kazan, D. Ray, E. T. Chan, T. R. Hughes, Q. Morris, RNAcontext: a new method for learning the sequence and structure binding preferences of RNA-binding proteins. PLoS Comput. Biol. 6, e1000832 (2010)._

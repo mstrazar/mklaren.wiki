@@ -42,6 +42,14 @@ Experiments on multiple datasets and kernels can be run in parallel subject to c
 
 ### String regression
 
+The results in Section 4.4. 
+
+#### Synthetic data
+
+     python string_regr.py results/
+
+
+
 #### RNA context RBP binding affinity prediction
 
 To evaluate prediction of RNA-binding protein (RBP) binding affinity towards RNA sequences, we designed an experiment with string kernels. To see available options, run

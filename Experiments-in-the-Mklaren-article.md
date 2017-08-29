@@ -40,6 +40,35 @@ Experiments on multiple datasets and kernels can be run in parallel subject to c
 
     Rscript energy.R -i results/exponential_merged.csv -o output/exponential/
 
+### String regression
+
+#### RNA context RBP binding affinity prediction
+
+To evaluate prediction of RNA-binding protein (RBP) binding affinity towards RNA sequences, we designed an experiment with string kernels. To see available options, run
+
+    python rnacontext_regr.py --help
+
+The provided arguments are the dataset and the output directory. The following example command runs the evaluation on the Set A of sequences and the FUSIP protein. 
+
+    python rnacontext_regr.py Fusip_data_bruijn_A.txt.gz results/
+
+The output is a CSV table with mean-squared errors (MSE) for different settings of regularization parameter (`lambda`) and low-rank kernel approximation method. 
+
+    "dataset","n","L","kernels","method","rank","iteration","lambda","pivots","time","evar_tr","evar_va","evar","mse"
+    "Fusip_data_bruijn_A.txt.gz",31300,38,"1spectrum","Mklaren",10,0,0,"3,2,2,3,4,3,3,4,
+    "Fusip_data_bruijn_A.txt.gz",31300,38,"1spectrum","CSI",10,0,0,"",3.93635392189026,0
+    "Fusip_data_bruijn_A.txt.gz",31300,38,"1spectrum","Nystrom",10,0,0,"",0.011273145675
+    "Fusip_data_bruijn_A.txt.gz",31300,38,"1spectrum","ICD",10,0,0,"",0.0191080570220947
+    "Fusip_data_bruijn_B.txt.gz",31148,38,"1spectrum","Mklaren",10,0,0,"4,3,2,2,2,1,2,2,
+    "Fusip_data_bruijn_B.txt.gz",31148,38,"1spectrum","CSI",10,0,0,"",3.4734890460968,0.
+    "Fusip_data_bruijn_B.txt.gz",31148,38,"1spectrum","Nystrom",10,0,0,"",0.015452146530
+    "Fusip_data_bruijn_B.txt.gz",31148,38,"1spectrum","ICD",10,0,0,"",0.034771919250488
+
+Experiments on multiple datasets can be run in parallel subject to computational resources. The resulting CSV tables should be merged manually. The results on all datasets are readily provided in e.g. `results/merged.csv`. Post-processing is run with R, using the following command. The LaTeX tables and CD plots and can be stored in the `output` directory.
+
+    Rscript rnacontext_regr.R -i results/merged.csv -o output/
+
+
 ### Comparison of low-rank approximations
 
 The results in Section 4.5 were performed on 28 public regression datasets and can be found in `examples/low_rank/`. Run the script with an argument for the selected dataset (```abalone```, ```diabetes```, ```dee```, ...).

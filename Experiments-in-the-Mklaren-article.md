@@ -14,6 +14,7 @@ The complete list of datasets can be printed with
     python delve_regression.py --help
 
 You should see an output measuring RMSE with 5-fold cross-validation similar to this:
+
     dataset,n,method,rank,erank,eff.rank,iteration,lambda,gmin,gmax,p,evar_tr,evar,time,RMSE_tr,RMSE_va,RMSE,best
     diabetes,43,CSI,2,2,2,0,10,0.015625,8,10,0.36425818138224,0.3205979...
     diabetes,43,Nystrom,2,2,2,0,10,0.015625,8,10,0.305648575196635,-0.0...

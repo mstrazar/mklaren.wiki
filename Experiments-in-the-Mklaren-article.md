@@ -19,6 +19,7 @@ The following R packages are required to run post-processing scripts.
     require(scmamp)
     ...
 
+Each experimental script can be modified to change various hyperparameters that are currently hardcoded.
 
 ### Robust selection of inducing points
 

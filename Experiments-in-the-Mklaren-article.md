@@ -13,12 +13,21 @@ Each experiment can be run from its corresponding directory as a working directo
     export PYTHONPATH=../..     # (Unix)  
     PYTHONPATH=../..            # (Windows)  
 
-The following R packages are required to run post-processing scripts.
+Post-processing and statistical analysis of results is done R. The following R packages are required to run post-processing scripts.
 
     require(ggplot2)
     require(optparse)
     require(scmamp)
-    require(xtable)
+
+R Session Info: 
+
+    R version 3.3.2 (2016-10-31)
+    Platform: x86_64-apple-darwin13.4.0 (64-bit)
+    Running under: OS X El Capitan 10.11.6require(xtable)
+
+R version 3.3.2 (2016-10-31)
+Platform: x86_64-apple-darwin13.4.0 (64-bit)
+Running under: OS X El Capitan 10.11.6
 
 Each experimental script can be modified to change various hard-coded hyperparameters.
 

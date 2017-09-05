@@ -19,17 +19,17 @@ The following R packages are required to run post-processing scripts.
     require(scmamp)
     ...
 
-Each experimental script can be modified to change various hyperparameters that are currently hardcoded.
+Each experimental script can be modified to change various hard-coded hyperparameters.
 
 ### Robust selection of inducing points
 
-Reproduces experiments from Section 4.2 found in directory `examples/inducing_points/`. The main point of this comparison is to evaluate the distributions used to select the inducing points by low-rank kernel matrix approximations.
+Reproduces experiments from Section 4.2 found in directory `examples/inducing_points/`. The purpose of this comparison is to evaluate the distributions used to select the inducing points by low-rank kernel matrix approximations.
 
 The script is run with the output directort as a sole parameter:
 
     python inducing_points.py results/
   
-The resulting CSV table stores the KL-divergence between the sampled inducing points and the true distribution (which is known, as this is synthetic data).
+The resulting CSV table stores the KL-divergence between the sampled inducing points and the true distribution (known by virtue of synthetic data).
 
     method,noise.model,sampling.model,n,rank,lbd,gamma,total.variation,kl.divergence
     Mklaren,fixed,uniform,100,3,0,0.1,0.72249999999999992,0.38308688352590076

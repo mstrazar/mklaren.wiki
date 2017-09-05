@@ -5,7 +5,7 @@ _M. Stražar and T. Curk, “Learning the kernel matrix via predictive low-rank 
 
 ### Requirements
 To run experiments, the `mklaren` module has to be installed and in scope of the active Python 2 environment.
-Requirements stated in the `requirements.txt` file shall be installed.
+Requirements stated in the `requirements.txt` and `requirements-examples.txt` file shall be installed.
 
 Each experiment can be run from its corresponding directory as a working directory. Additional scripts ( contained in `datasets` and `examples` modules), not part of the core `mklaren` module shall be included into the Python environment.
 

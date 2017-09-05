@@ -33,7 +33,7 @@ Each experimental script can be modified to change various hard-coded hyperparam
 
 Reproduces experiments from Section 4.2 found in directory `examples/inducing_points/`. The purpose of this comparison is to evaluate the distributions used to select the inducing points by low-rank kernel matrix approximations.
 
-The script is run with the output directort as a sole parameter:
+The script is run with the output directory as a sole parameter:
 
     python inducing_points.py results/
   
@@ -101,14 +101,14 @@ Experiments with string kernels are first performed on synthetic data, where fun
      python string_regr.py results/
 
 The results are a CSV table, with mean-squared error (MSE) for different methods and regularization parameters `lambda`. 
-he plots of individual models fits (see the Mklaren article) are stored in directory with details, `results/_details/`.
+The plots of individual models fits (see the Mklaren article) are stored in directory with details, `results/_details/`.
 
 The CD plots are generated with the following R command:
 
      Rscript string_regr.R -i results/results_all.csv -o output/
 
 
-#### RNA context RBP binding affinity prediction
+#### Protein-RNA binding affinity prediction
 
 To evaluate prediction of RNA-binding protein (RBP) binding affinity towards RNA sequences (Kazan 2010), we designed an experiment with string kernels. The scripts are found in `examples/rnacontext/`. To see available options, run
 
@@ -143,7 +143,7 @@ The complete list of datasets can be printed with
 
     python low_rank.py --help
 
-Processing of individual datasets is run via a `python` command.
+Processing of individual datasets is run using
 
     python low_rank.py diabetes results/
 
@@ -187,7 +187,7 @@ Post-processing can be run with R, using the following command. The LaTeX table 
 
 ### Empirical timing results
 
-The timing experiments in Section 4.7 are provided in directory `examples/timing/`. Each method is run with a defined time budget (default: 3600 seconds). The only argument to the script is the output directory.
+The timing experiments in Section 4.7 are provided in directory `examples/timing/`. Each method is run with a defined time budget (default: 3600 seconds). The only argument to the script is the output directory. *Warning*: _This script is memory consuming by design, as the whole kernel matrices are computed. Modify the `n_range` variable when running with low memory resources to limit the number of data points._
 
     python snr_timing.py results/
 

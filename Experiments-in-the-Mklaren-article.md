@@ -18,16 +18,14 @@ Post-processing and statistical analysis of results is done R. The following R p
     require(ggplot2)
     require(optparse)
     require(scmamp)
+    require(xtable)
 
 R Session Info: 
 
     R version 3.3.2 (2016-10-31)
     Platform: x86_64-apple-darwin13.4.0 (64-bit)
-    Running under: OS X El Capitan 10.11.6require(xtable)
+    Running under: OS X El Capitan 10.11.6
 
-R version 3.3.2 (2016-10-31)
-Platform: x86_64-apple-darwin13.4.0 (64-bit)
-Running under: OS X El Capitan 10.11.6
 
 Each experimental script can be modified to change various hard-coded hyperparameters.
 
@@ -98,7 +96,7 @@ The results in Section 4.4 are based on experiments using the Spectrum kernels (
 
 #### Synthetic data
 
-Experiments with string kernels are first performed on synthetic data, where functions are sampled from a degenerate Gaussian Process with a covariance structure based on string kernels. 
+Experiments with string kernels are first performed on synthetic data, where functions are sampled from a degenerate Gaussian Process with a covariance structure based on string kernels. The scripts are found in `examples/string/`. 
 
      python string_regr.py results/
 
@@ -112,7 +110,7 @@ The CD plots are generated with the following R command:
 
 #### RNA context RBP binding affinity prediction
 
-To evaluate prediction of RNA-binding protein (RBP) binding affinity towards RNA sequences (Kazan 2010), we designed an experiment with string kernels. To see available options, run
+To evaluate prediction of RNA-binding protein (RBP) binding affinity towards RNA sequences (Kazan 2010), we designed an experiment with string kernels. The scripts are found in `examples/rnacontext/`. To see available options, run
 
     python rnacontext_regr.py --help
 
@@ -189,7 +187,7 @@ Post-processing can be run with R, using the following command. The LaTeX table 
 
 ### Empirical timing results
 
-The timing experiments in Section 4.7 are provided in directory `examples/timings/`. Each method is run with a defined time budget (default: 3600 seconds). The only argument to the script is the output directory.
+The timing experiments in Section 4.7 are provided in directory `examples/timing/`. Each method is run with a defined time budget (default: 3600 seconds). The only argument to the script is the output directory.
 
     python snr_timing.py results/
 

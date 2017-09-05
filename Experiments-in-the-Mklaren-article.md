@@ -15,9 +15,10 @@ Each experiment can be run from its corresponding directory as a working directo
 
 The following R packages are required to run post-processing scripts.
 
-    require(xtable)
+    require(ggplot2)
+    require(optparse)
     require(scmamp)
-    ...
+    require(xtable)
 
 Each experimental script can be modified to change various hard-coded hyperparameters.
 

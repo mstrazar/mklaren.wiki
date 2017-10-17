@@ -96,7 +96,7 @@ The results in Section 4.4 are based on experiments using the Spectrum kernels (
 
 #### Synthetic data
 
-Experiments with string kernels are first performed on synthetic data, where functions are sampled from a degenerate Gaussian Process with a covariance structure based on string kernels. The scripts are found in `examples/string/`. 
+Experiments with string kernels are first performed on synthetic data, where functions are sampled from a degenerate Gaussian Process with a covariance structure based on string kernels. The scripts are found in `examples/strings/`. 
 
      python string_regr.py results/
 

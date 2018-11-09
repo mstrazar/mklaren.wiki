@@ -1,7 +1,7 @@
 To reproduce experiments in the Mklaren article the appropriate scripts are provided in the directory ```./examples```.
 The descriptions below are necessarily brief. All experimental details, decisions and comments on the results can be found in the article, in the corresponding sections.
 
-_M. Stražar and T. Curk, “Learning the kernel matrix via predictive low-rank approximations,” arXiv Prepr. arXiv1601.04366, 2016._
+_M. Stražar and T. Curk, “Approximate multiple kernel learnign with least-angle regression,” (in review)
 
 ### Requirements
 To run experiments, the `mklaren` module has to be installed and in scope of the active Python 2 environment.
@@ -34,7 +34,7 @@ R Session Info:
 Each experimental script can be modified to change various hard-coded hyperparameters.
 
 
-### Modelling one-dimensional time series
+### Modeling one-dimensional functions
 The results in Section 4.3 were performed on time series datasets on home appliances energy prediction. The scripts can be found in `examples/energy/`. The script is passed with an argument for the selected dataset (T1-T9) and 
 the kernel function (`exponential`, `matern` or `periodic`).
 
@@ -65,7 +65,7 @@ and the postprocessing with
     Rscript energy-extrapolate.R -i results/extrapolate-merged.csv -o output/extrapolate/
 
 
-### String regression
+### Non-numerical input data: regression with strings
 
 The results in Section 4.4 are based on experiments using the Spectrum kernels (Sonnenburg, 2006).
 
@@ -110,7 +110,7 @@ Experiments on multiple datasets can be run in parallel subject to computational
     Rscript rnacontext_regr.R -i results/merged.csv.gz -o output/
 
 
-### Comparison of low-rank approximations
+### Savings due to low-rank approximation
 
 The results in Section 4.5 were performed on 28 public regression datasets and can be found in `examples/low_rank/`. Run the script with an argument for the selected dataset (```abalone```, ```diabetes```, ```dee```, ...).
 
@@ -140,7 +140,7 @@ should be merged manually. The results on all datasets are provided in `results_
     Rscript low_rank.R -i results/results_all.csv.gz -o output/
 
 
-### Sentiment analysis (text mining regression)
+### Multiple kernel learning and interpretability
 
 The results in Section 4.6 were obtained on the Blitzer sentiment analysis (text mining regression) dataset and are found in `examples/blitzer_sentiment/`. Run the script with an argument for the selected dataset (```books```, ```dvd```, ```electronics```, ```kitchen```).
 
@@ -160,7 +160,7 @@ Post-processing can be run with R, using the following command. The LaTeX table 
 
     Rscript blitzer_sentiment.R -i results/books.csv -o output/
 
-### Empirical timing results
+### Empirical execution times
 
 The timing experiments in Section 4.7 are provided in directory `examples/timing/`. Each method is run with a defined time budget (default: 3600 seconds). The only argument to the script is the output directory. *Warning*: _This script is memory consuming by design, as the whole kernel matrices are computed. Modify the `n_range` variable when running with low memory resources to limit the number of data points._
 

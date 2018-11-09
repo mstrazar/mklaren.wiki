@@ -29,44 +29,6 @@ R Session Info:
 
 Each experimental script can be modified to change various hard-coded hyperparameters.
 
-### Robust selection of inducing points
-
-Reproduces experiments from Section 4.2 found in directory `examples/inducing_points/`. The purpose of this comparison is to evaluate the distributions used to select the inducing points by low-rank kernel matrix approximations.
-
-The script is run with the output directory as a sole parameter:
-
-    python inducing_points.py results/
-  
-The resulting CSV table stores the KL-divergence between the sampled inducing points and the true distribution (known by virtue of synthetic data).
-
-    method,noise.model,sampling.model,n,rank,lbd,gamma,total.variation,kl.divergence
-    Mklaren,fixed,uniform,100,3,0,0.1,0.72249999999999992,0.38308688352590076
-    CSI,fixed,uniform,100,3,0,0.1,0.93076923076923079,0.86943354899479963
-    ICD,fixed,uniform,100,3,0,0.1,1.7102272727272727,2.4059658309881908
-    Nystrom,fixed,uniform,100,3,0,0.1,1.0803571428571428,1.4447494017033014
-    FITC,fixed,uniform,100,3,0,0.1,0.66666666666666685,0.45037229614968943
-    Mklaren,fixed,biased,100,3,0,0.1,0.99711538461538463,1.8403867100011482
-    CSI,fixed,biased,100,3,0,0.1,1.2500000000000002,1.2944718258431482
-    ICD,fixed,biased,100,3,0,0.1,1.7215909090909092,2.848862552574249
-    ...
-
-The true and the sampled inducing points are stored as text files.
-
-    actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-0.100.txt
-    actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-0.300.txt
-    actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-1.000.txt
-    actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-3.000.txt
-    ...
-
-Call the R script to make a further comparison of inducing point location distributions (via Kolmogorov-Smirnoff test)
-and store LaTeX tables.
-
-    Rscript inducing_points.R -i results/results.csv -a results/_inducing_points/ -o output/
-
-Furthermore, sample paths can be drawn for sample degenerate Gaussian Processes. This way, we compare the distribution and the order of first three inducing points selected by Mklaren and CSI. 
-
-    python sample_paths.py output/
-
 
 ### Modelling one-dimensional time series
 The results in Section 4.3 were performed on time series datasets on home appliances energy prediction. The scripts can be found in `examples/energy/`. The script is passed with an argument for the selected dataset (T1-T9) and 
@@ -209,6 +171,45 @@ The table of measurements can be post-processed to create LaTeX tables with vary
 ... or kernels:
 
     Rscript snr_timing_num_kernels.R -i results/results_p.csv -o output/
+
+
+### Robust selection of inducing points
+
+Reproduces experiments from Section 4.2 found in directory `examples/inducing_points/`. The purpose of this comparison is to evaluate the distributions used to select the inducing points by low-rank kernel matrix approximations.
+
+The script is run with the output directory as a sole parameter:
+
+    python inducing_points.py results/
+  
+The resulting CSV table stores the KL-divergence between the sampled inducing points and the true distribution (known by virtue of synthetic data).
+
+    method,noise.model,sampling.model,n,rank,lbd,gamma,total.variation,kl.divergence
+    Mklaren,fixed,uniform,100,3,0,0.1,0.72249999999999992,0.38308688352590076
+    CSI,fixed,uniform,100,3,0,0.1,0.93076923076923079,0.86943354899479963
+    ICD,fixed,uniform,100,3,0,0.1,1.7102272727272727,2.4059658309881908
+    Nystrom,fixed,uniform,100,3,0,0.1,1.0803571428571428,1.4447494017033014
+    FITC,fixed,uniform,100,3,0,0.1,0.66666666666666685,0.45037229614968943
+    Mklaren,fixed,biased,100,3,0,0.1,0.99711538461538463,1.8403867100011482
+    CSI,fixed,biased,100,3,0,0.1,1.2500000000000002,1.2944718258431482
+    ICD,fixed,biased,100,3,0,0.1,1.7215909090909092,2.848862552574249
+    ...
+
+The true and the sampled inducing points are stored as text files.
+
+    actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-0.100.txt
+    actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-0.300.txt
+    actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-1.000.txt
+    actives_method-True_noise-increasing_sampling-uniform_n-100_rank-3_lbd-0.000_gamma-3.000.txt
+    ...
+
+Call the R script to make a further comparison of inducing point location distributions (via Kolmogorov-Smirnoff test)
+and store LaTeX tables.
+
+    Rscript inducing_points.R -i results/results.csv -a results/_inducing_points/ -o output/
+
+Furthermore, sample paths can be drawn for sample degenerate Gaussian Processes. This way, we compare the distribution and the order of first three inducing points selected by Mklaren and CSI. 
+
+    python sample_paths.py output/
 
 
 ## References

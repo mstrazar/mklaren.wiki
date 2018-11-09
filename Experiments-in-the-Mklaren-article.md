@@ -1,7 +1,7 @@
 To reproduce experiments in the Mklaren article the appropriate scripts are provided in the directory ```./examples```.
 The descriptions below are necessarily brief. All experimental details, decisions and comments on the results can be found in the article, in the corresponding sections.
 
-_M. Stražar and T. Curk, “Approximate multiple kernel learning with least-angle regression,” (in review)
+_M. Stražar and T. Curk, “Approximate multiple kernel learning with least-angle regression,”_ (in review)
 
 ### Requirements
 To run experiments, the `mklaren` module has to be installed and in scope of the active Python 2 environment.

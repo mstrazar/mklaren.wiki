@@ -56,6 +56,15 @@ Experiments on multiple datasets and kernels can be run in parallel subject to c
 
     Rscript energy.R -i results/exponential_merged.csv -o output/exponential/
 
+Similarly, the extrapolation experiment can be run with 
+
+    python energy-extrapolate.py T1 results/
+
+and the postprocessing with
+
+    Rscript energy-extrapolate.R -i results/extrapolate-merged.csv -o output/extrapolate/
+
+
 ### String regression
 
 The results in Section 4.4 are based on experiments using the Spectrum kernels (Sonnenburg, 2006).

@@ -7,15 +7,17 @@ _M. Stražar and T. Curk, “Approximate multiple kernel learnign with least-ang
 To run experiments, the `mklaren` module has to be installed and in scope of the active Python 2 environment.
 Requirements stated in files `requirements.txt` and `requirements-examples.txt` shall be installed. On Unix systems:
     
+    git clone https://github.com/mstrazar/mklaren
+    cd mklaren
     pip install -r requirements.txt
     pip install -r requirements-examples.txt
 
 
 Each experiment can be run from its corresponding directory as a working directory. Additional scripts ( contained in `datasets` and `examples` modules), not part of the core `mklaren` module shall be included into the Python environment.
 
-    cd mklaren/examples/snr/    # Go to experiment directory
-    export PYTHONPATH=../..     # (Unix)  
-    PYTHONPATH=../..            # (Windows)  
+    cd mklaren/examples/energy/  # Go to experiment directory
+    export PYTHONPATH=../..      # (Unix)  
+    PYTHONPATH=../..             # (Windows)  
 
 Post-processing and statistical analysis of results is done R. The following R packages are required to run post-processing scripts.
 

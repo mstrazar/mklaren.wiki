@@ -146,7 +146,7 @@ should be merged manually. The results on all datasets are provided in `results_
 
 The results in Section 4.6 were obtained on the Blitzer sentiment analysis (text mining regression) dataset and are found in `examples/blitzer_sentiment/`. Run the script with an argument for the selected dataset (```books```, ```dvd```, ```electronics```, ```kitchen```).
 
-    python blitzer.py books results/
+    python blitzer_sentiment.py books results/
 
 The results of 5-fold cross-validation for a different setting of `rank` and `lambda` (L2 regularization parameter) will be stored in the `results/books.csv` in the following format:
   
